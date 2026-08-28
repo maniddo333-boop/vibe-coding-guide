@@ -1,0 +1,241 @@
+<title>바이브코딩 8단계 가이드</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+  :root {
+    --bg: #F1F2F6;
+    --surface: #FFFFFF;
+    --border: #DEE1EA;
+    --ink: #14131C;
+    --ink-soft: #5B5E70;
+    --ink-faint: #9093A5;
+    --accent: #2F5DE8;
+    --accent-soft: #E8EDFC;
+    --accent-ink: #1E3FA8;
+    --h1-fill-top: #6E8CF8;
+    --h1-fill-bottom: #1E3FA8;
+    --h1-ambient: rgba(20, 19, 28, 0.18);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0F1117;
+      --surface: #171A23;
+      --border: #262A38;
+      --ink: #EDEEF3;
+      --ink-soft: #9A9DB0;
+      --ink-faint: #656A80;
+      --accent: #7C97FF;
+      --accent-soft: #1B2440;
+      --accent-ink: #C4D0FF;
+      --h1-fill-top: #DCE3FF;
+      --h1-fill-bottom: #7C97FF;
+      --h1-ambient: rgba(0, 0, 0, 0.4);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #0F1117;
+    --surface: #171A23;
+    --border: #262A38;
+    --ink: #EDEEF3;
+    --ink-soft: #9A9DB0;
+    --ink-faint: #656A80;
+    --accent: #7C97FF;
+    --accent-soft: #1B2440;
+    --accent-ink: #C4D0FF;
+    --h1-fill-top: #DCE3FF;
+    --h1-fill-bottom: #7C97FF;
+    --h1-ambient: rgba(0, 0, 0, 0.4);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Noto Sans KR", "IBM Plex Sans KR", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 64px 24px 56px;
+  }
+
+  header {
+    margin-bottom: 40px;
+  }
+
+  .eyebrow {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-ink);
+    background: var(--accent-soft);
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 4px;
+    margin-bottom: 18px;
+  }
+
+  h1 {
+    font-family: "IBM Plex Sans KR", sans-serif;
+    font-weight: 600;
+    font-size: clamp(26px, 3.8vw, 36px);
+    line-height: 1.35;
+    margin: 0 0 14px;
+    text-wrap: balance;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    background: linear-gradient(180deg, var(--h1-fill-top), var(--h1-fill-bottom));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 1px 2px var(--h1-ambient);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    h1 { text-shadow: none; }
+  }
+
+  .lede {
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--ink-soft);
+    max-width: 62ch;
+    margin: 0 0 18px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+
+  @media (max-width: 760px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 460px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+
+  .card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .num {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.02em;
+  }
+
+  .card h2 {
+    font-family: "IBM Plex Sans KR", sans-serif;
+    font-size: 16.5px;
+    font-weight: 600;
+    line-height: 1.4;
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  .card p {
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+
+  footer {
+    margin-top: 44px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--ink-faint);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card { transition: none; }
+  }
+</style>
+
+<div class="page">
+  <header>
+    <span class="eyebrow">Vibe Coding · 8 Modules</span>
+    <h1>코드를 몰라도, AI와 대화하며 앱을 완성하는 법</h1>
+    <p class="lede">
+      바이브코딩 완전 초보 가이드는 아이디어를 실제 서비스로 만들기까지의 여정을
+      8개 모듈로 안내합니다. 문제 정의부터 배포까지, 순서대로 따라가면 됩니다.
+    </p>
+  </header>
+
+  <div class="grid">
+    <div class="card">
+      <span class="num">01</span>
+      <h2>문제 정의</h2>
+      <p>무엇을 만들지 결정하기 전에, 어떤 문제를 풀고 싶은지부터 명확히 합니다.</p>
+    </div>
+    <div class="card">
+      <span class="num">02</span>
+      <h2>바이브코딩이란</h2>
+      <p>코드를 직접 짜지 않고 AI와의 대화로 앱을 만드는 방식의 개념을 익힙니다.</p>
+    </div>
+    <div class="card">
+      <span class="num">03</span>
+      <h2>환경 준비</h2>
+      <p>AI와 대화하며 개발을 시작하기 위한 최소한의 도구와 설정을 갖춥니다.</p>
+    </div>
+    <div class="card">
+      <span class="num">04</span>
+      <h2>PRD 작성</h2>
+      <p>만들고 싶은 것을 AI가 이해할 수 있는 요구사항 문서로 정리합니다.</p>
+    </div>
+    <div class="card">
+      <span class="num">05</span>
+      <h2>첫 개발</h2>
+      <p>PRD를 바탕으로 AI와 대화하며 첫 번째 동작하는 버전을 만들어봅니다.</p>
+    </div>
+    <div class="card">
+      <span class="num">06</span>
+      <h2>고도화</h2>
+      <p>기능을 다듬고 확장하며 초기 결과물을 실제 쓸만한 수준으로 발전시킵니다.</p>
+    </div>
+    <div class="card">
+      <span class="num">07</span>
+      <h2>배포 · DB</h2>
+      <p>만든 앱을 세상에 공개하고, 데이터를 저장하고 관리하는 방법을 배웁니다.</p>
+    </div>
+    <div class="card">
+      <span class="num">08</span>
+      <h2>마무리</h2>
+      <p>전체 과정을 되짚어보고, 이후 스스로 학습을 이어갈 방향을 잡습니다.</p>
+    </div>
+  </div>
+
+  <footer>
+    <span>바이브코딩 완전 초보 가이드 요약</span>
+    <span>8 Modules · Idea to Launch</span>
+  </footer>
+</div>
